@@ -1,0 +1,95 @@
+{
+    "application": {
+        "name": "CreateProfile",
+        "version": "1.0.0",
+        "description": "各サービスから情報を取得し、プロフィール分析を行うツール",
+        "language": "ja"
+    },
+    "services": {
+        "github": {
+            "enabled": true,
+            "api_base_url": "https://api.github.com",
+            "collect_repos": true,
+            "collect_contributions": true,
+            "collect_profile": true,
+            "max_repos": 100
+        },
+        "qiita": {
+            "enabled": true,
+            "api_base_url": "https://qiita.com/api/v2",
+            "collect_articles": true,
+            "collect_article_content": true,
+            "collect_profile": true,
+            "max_articles": 100
+        },
+        "twitter": {
+            "enabled": false,
+            "api_base_url": "https://api.twitter.com/2",
+            "collect_tweets": true,
+            "collect_profile": true,
+            "max_tweets": 100
+        },
+        "linkedin": {
+            "enabled": false,
+            "collect_profile": true,
+            "collect_experience": true,
+            "collect_skills": true
+        },
+        "wantedly": {
+            "enabled": true,
+            "collect_profile": true,
+            "collect_experience": true,
+            "collect_skills": true,
+            "collect_values": true,
+            "collect_stories": true
+        },
+        "sankak": {
+            "enabled": true,
+            "collect_profile": true,
+            "collect_projects": true,
+            "collect_skills": true,
+            "collect_interests": true,
+            "collect_activities": true
+        },
+        "localfiles": {
+            "enabled": true,
+            "collect_excel": true,
+            "collect_word": true,
+            "collect_pdf": true,
+            "collect_text": true,
+            "max_file_size_mb": 10
+        }
+    },
+    "analysis": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "max_tokens": 8192,
+        "temperature": 0.7,
+        "analysis_categories": [
+            "big_five",
+            "thinking_style",
+            "emotional_intelligence",
+            "communication_style",
+            "leadership_style",
+            "teamwork_tendency",
+            "growth_mindset",
+            "resilience",
+            "interests",
+            "career_motivation",
+            "work_values",
+            "personality_complexity",
+            "overall_profile"
+        ]
+    },
+    "output": {
+        "format": "markdown",
+        "include_raw_data": false,
+        "include_timestamp": true,
+        "filename_prefix": "profile_analysis"
+    },
+    "logging": {
+        "enabled": true,
+        "level": "INFO",
+        "filename": "create_profile.log"
+    }
+}

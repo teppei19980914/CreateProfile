@@ -1,0 +1,24 @@
+# CreateProfile - 依存パッケージ一覧
+# pip install -r requirements.txt で一括インストール可能
+
+# HTTPリクエスト用ライブラリ
+# 各種APIとの通信に使用
+requests>=2.31.0
+
+# 型ヒント拡張（Python 3.9以前との互換性）
+# 型ヒントの機能を拡張
+typing-extensions>=4.9.0
+
+# ローカルファイル読み込み用ライブラリ
+# Excelファイル(.xlsx)の読み込みに使用
+openpyxl>=3.1.0
+
+# Wordファイル(.docx)の読み込みに使用
+python-docx>=1.1.0
+
+# PDFファイル(.pdf)の読み込みに使用
+PyPDF2>=3.0.0
+
+# Webスクレイピング用ライブラリ
+# Wantedlyページの解析に使用
+beautifulsoup4>=4.12.0
